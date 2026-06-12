@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.petcarebox.mapper.UserMapper">
+
+    <select id="findById" resultType="com.ssafy.petcarebox.domain.User">
+        SELECT id, name, pass, stamps
+        FROM t_user
+        WHERE id = #{id}
+    </select>
+
+    <insert id="join" parameterType="com.ssafy.petcarebox.domain.User">
+        INSERT INTO t_user (id, name, pass, stamps)
+        VALUES (#{id}, #{name}, #{pass}, #{stamps})
+    </insert>
+
+    <!-- 반려동물 등록 -->
+    <insert id="addPet" parameterType="com.ssafy.petcarebox.domain.Pet">
+        INSERT INTO t_pet (owner_id, name, type, breed, age, weight, health_issue)
+        VALUES (#{ownerId}, #{name}, #{type}, #{breed}, #{age}, #{weight}, #{healthIssue})
+    </insert>
+
+    <!-- 로그인용: 1마리(최근) -->
+    <select id="findPetByOwnerId" resultType="com.ssafy.petcarebox.domain.Pet">
+        SELECT
+            id,
+            owner_id AS ownerId,
+            name,
+            type,
+            breed,
+            age,
+            weight,
+            health_issue AS healthIssue
+        FROM t_pet
+        WHERE owner_id = #{ownerId}
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+    <!-- 목록 조회용: 여러 마리 -->
+    <select id="findPetsByOwnerId" resultType="com.ssafy.petcarebox.domain.Pet">
+        SELECT
+            id,
+            owner_id AS ownerId,
+            name,
+            type,
+            breed,
+            age,
+            weight,
+            health_issue AS healthIssue
+        FROM t_pet
+        WHERE owner_id = #{ownerId}
+        ORDER BY id DESC
+    </select>
+
+    <!-- 스탬프 누적 -->
+    <update id="updateStamp">
+        UPDATE t_user
+        SET stamps = stamps + #{stamps}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 반려동물 수정 -->
+    <update id="updatePet" parameterType="com.ssafy.petcarebox.domain.Pet">
+        UPDATE t_pet
+        SET name = #{name},
+            type = #{type},
+            breed = #{breed},
+            age = #{age},
+            weight = #{weight},
+            health_issue = #{healthIssue}
+        WHERE id = #{id}
+    </update>
+
+    <!-- 반려동물 삭제 -->
+    <delete id="deletePet">
+        DELETE FROM t_pet
+        WHERE id = #{id}
+    </delete>
+
+    <!-- FCM 토큰 저장/갱신 -->
+    <update id="updateFcmToken">
+        UPDATE t_user
+        SET fcm_token = #{fcmToken},
+            fcm_token_updated_at = #{updatedAt}
+        WHERE id = #{userId}
+    </update>
+
+    <!-- FCM 토큰 조회 -->
+    <select id="selectFcmToken" resultType="string">
+        SELECT fcm_token
+        FROM t_user
+        WHERE id = #{userId}
+    </select>
+
+</mapper>

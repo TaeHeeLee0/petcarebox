@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 메인 테마 -->
+    <style name="Theme.Petcarebox" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Brand -->
+        <item name="colorPrimary">@color/ui_primary</item>
+        <item name="colorPrimaryVariant">@color/ui_primary_dark</item>
+        <item name="colorOnPrimary">@color/ui_on_primary</item>
+
+        <item name="colorSecondary">@color/ui_primary</item>
+        <item name="colorSecondaryVariant">@color/ui_primary_dark</item>
+        <item name="colorOnSecondary">@color/ui_on_primary</item>
+
+        <!-- Background / Surface -->
+        <item name="android:colorBackground">@color/ui_bg</item>
+        <item name="colorSurface">@color/ui_surface</item>
+        <item name="colorOnSurface">@color/ui_text_primary</item>
+
+        <!-- Controls -->
+        <item name="colorControlActivated">@color/ui_primary</item>
+        <item name="colorControlNormal">@color/ui_text_hint</item>
+
+        <!-- ✅ Material2에서 리플/하이라이트는 이걸로 -->
+        <item name="colorControlHighlight">@color/ui_primary_12</item>
+
+        <!-- 기본 텍스트 -->
+        <item name="android:textColorPrimary">@color/ui_text_primary</item>
+        <item name="android:textColorSecondary">@color/ui_text_secondary</item>
+
+        <!-- 버튼 기본 스타일 -->
+        <item name="materialButtonStyle">@style/Button.Primary</item>
+    </style>
+
+    <!-- 버튼 -->
+    <style name="Button.Primary" parent="Widget.MaterialComponents.Button">
+        <item name="backgroundTint">@color/ui_primary</item>
+        <item name="android:textColor">@color/ui_on_primary</item>
+    </style>
+
+    <style name="Button.Outline" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">@color/ui_primary</item>
+        <item name="android:textColor">@color/ui_primary</item>
+    </style>
+
+    <!-- BottomNavigation -->
+    <style name="BottomNavigation" parent="Widget.MaterialComponents.BottomNavigationView">
+        <item name="android:background">@color/ui_surface</item>
+        <item name="itemRippleColor">@color/ui_primary_12</item>
+        <item name="elevation">8dp</item>
+    </style>
+
+</resources>

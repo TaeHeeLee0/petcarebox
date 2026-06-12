@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="@color/ui_bg">
+
+    <!-- 타이틀 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="주문 상세 내역"
+        android:textSize="24sp"
+        android:textColor="@color/ui_text_primary"
+        style="@style/Text.Title"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 주문 요약 카드 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp"
+        android:background="@drawable/bg_order_item"
+        android:layout_marginBottom="14dp">
+
+        <!-- 주문 일시 -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="주문일시"
+            android:textSize="13sp"
+            style="@style/Text.light"
+            android:textColor="@color/ui_text_secondary" />
+
+        <TextView
+            android:id="@+id/tvOrderDate"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="2025.12.22 15:21"
+            android:textSize="16sp"
+            style="@style/Text.Regular"
+            android:textColor="@color/ui_text_primary"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="12dp" />
+
+        <!-- 총 결제 금액 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="총 결제 금액"
+                android:textSize="14sp"
+                style="@style/Text.light"
+                android:textColor="@color/ui_text_secondary" />
+
+            <TextView
+                android:id="@+id/tvTotalPrice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="25,000원"
+                android:textSize="18sp"
+                style="@style/Text.Title"
+                android:textColor="@color/ui_primary" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 섹션 타이틀 -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="주문 상품"
+        android:textSize="18sp"
+        style="@style/Text.Title"
+        android:textColor="@color/ui_text_primary"
+        android:layout_marginBottom="10dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewOrderDetailList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
+</LinearLayout>

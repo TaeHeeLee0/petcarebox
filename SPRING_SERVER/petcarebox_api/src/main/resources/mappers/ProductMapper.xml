@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.petcarebox.mapper.ProductMapper">
+
+    <select id="findAll" resultType="Product">
+        SELECT id, name, type, price, img
+        FROM t_product
+        ORDER BY id DESC
+    </select>
+
+    <select id="findById" resultType="Product">
+        SELECT id, name, type, price, img
+        FROM t_product
+        WHERE id = #{id}
+    </select>
+
+    <select id="sumOrderedQty" resultType="long">
+        SELECT COALESCE(SUM(quantity), 0)
+        FROM t_order_detail
+        WHERE product_id = #{productId}
+    </select>
+
+</mapper>

@@ -1,0 +1,54 @@
+# Android / Gradle
+**/.gradle/
+**/build/
+**/.idea/
+**/.kotlin/
+**/local.properties
+*.iml
+.externalNativeBuild/
+.cxx/
+captures/
+
+# Java / Spring / IDE
+**/bin/
+**/out/
+**/.metadata/
+**/.settings/
+**/.classpath
+**/.project
+.apt_generated/
+.factorypath
+.springBeans
+.sts4-cache/
+.vscode/
+
+# Secrets and local config
+google-services.json
+**/google-services.json
+firebase-service-account.json
+**/firebase-service-account.json
+*.env
+.env*
+application-local.properties
+application-secret.properties
+
+# Submission / planning artifacts
+관통프로젝트_Final/
+제출 자료/
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.egg
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.xls
+*.xlsx
+
+# OS
+.DS_Store
+Thumbs.db

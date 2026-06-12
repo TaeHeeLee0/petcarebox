@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/ui_bg"
+    android:paddingTop="16dp">
+
+    <!-- 상단 타이틀 + 토글 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.5"
+            android:text="장바구니"
+            android:textSize="28sp"
+            style="@style/Text.Title"
+            android:textColor="@color/ui_text_primary"
+            android:layout_marginBottom="0dp" />
+
+        <Button
+            android:id="@+id/btnShop"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="0.7"
+            android:text="매장"
+            android:textSize="13sp"
+            android:background="@drawable/button_color"
+            android:textColor="@color/ui_on_primary"
+            android:layout_marginEnd="6dp"/>
+
+        <Button
+            android:id="@+id/btnTakeout"
+            android:layout_width="0dp"
+            android:layout_height="38dp"
+            android:layout_weight="0.7"
+            android:text="T-OUT"
+            android:textSize="13sp"
+            android:background="@drawable/button_non_color"
+            android:textColor="@color/ui_primary"/>
+
+    </LinearLayout>
+
+    <!-- 리스트 -->
+
+    <!-- 구분선 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewShoppingList"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="10dp"
+        android:paddingHorizontal="16dp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/ui_stroke" />
+
+    <!-- 하단 요약 + 주문 버튼 -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="16dp"
+        android:orientation="vertical"
+        android:background="@color/ui_surface">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/textShoppingCount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="총 3개"
+                android:textSize="14sp"
+                style="@style/Text.light"
+                android:textColor="@color/ui_text_secondary" />
+
+            <TextView
+                android:id="@+id/textShoppingMoney"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="19,500 원"
+                android:textSize="18sp"
+                style="@style/Text.Title"
+                android:textColor="@color/ui_primary" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnOrder"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:backgroundTint="@color/ui_primary"
+            android:textColor="@color/ui_on_primary"
+            android:text="펫용품 주문하기" />
+    </LinearLayout>
+
+</LinearLayout>

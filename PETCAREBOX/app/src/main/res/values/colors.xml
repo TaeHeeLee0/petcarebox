@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 기존 (호환 유지) -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="red">#FFFF0000</color>
+
+    <!-- ===== 새 메인 팔레트 (메인컬러: #3396F4) ===== -->
+    <color name="ui_primary">#3396F4</color>
+    <color name="ui_primary_dark">#2B7FCF</color>
+    <color name="ui_primary_container">#D9ECFF</color>
+    <color name="ui_primary_soft">#E7F0FF</color>
+
+
+
+    <color name="ui_on_primary">#FFFFFF</color>
+    <color name="ui_on_primary_container">#0B2A4A</color>
+
+    <color name="ui_bg">#FFFFFF</color>
+    <color name="ui_surface">#FFFFFF</color>
+    <color name="ui_surface_alt">#F6F8FB</color>
+    <color name="ui_stroke">#E6EAF0</color>
+
+    <color name="ui_text_primary">#111827</color>
+    <color name="ui_text_secondary">#6B7280</color>
+    <color name="ui_text_hint">#9CA3AF</color>
+
+    <color name="ui_error">#D32F2F</color>
+    <color name="ui_success">#16A34A</color>
+    <color name="ui_warning">#F59E0B</color>
+
+    <!-- 리플/선택 강조용 -->
+    <color name="ui_primary_12">#1F3396F4</color> <!-- 12% -->
+    <color name="ui_primary_20">#333396F4</color> <!-- 20% -->
+
+    <!-- ===== 기존 coffee_* 이름 유지: 값만 밝은 테마로 매핑 ===== -->
+    <color name="coffee_dark_brown">@color/ui_text_primary</color>
+    <color name="coffee_brown">@color/ui_primary</color>
+    <color name="coffee_brown_light">@color/ui_primary_container</color>
+    <color name="coffee_light_gray">@color/ui_stroke</color>
+    <color name="coffee_light_white">@color/ui_surface</color>
+    <color name="coffee_point_red">@color/ui_error</color>
+    <color name="coffee_menu_back">@color/ui_surface_alt</color>
+
+    <!-- 기존 기타 컬러(호환 유지) -->
+    <color name="green">@color/ui_success</color>
+    <color name="reda">@color/ui_error</color>
+    <color name="brown">@color/ui_primary_dark</color>
+
+    <!-- BottomNavigation 선택/비선택 -->
+    <color name="bottom_icon_selected">@color/ui_primary</color>
+    <color name="bottom_icon_unselected">@color/ui_text_hint</color>
+
+    <!-- 의미 기반 -->
+    <color name="ui_accent">@color/ui_primary_dark</color>
+    <color name="ui_chip_bg">@color/ui_primary_container</color>
+</resources>

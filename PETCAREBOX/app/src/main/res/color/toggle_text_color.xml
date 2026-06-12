@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 선택된 버튼: 너 코드에서 isEnabled=false로 만들고 있으니, disabled 상태를 "선택"으로 사용 -->
+    <item android:state_enabled="false" android:color="@color/ui_on_primary"/>
+
+    <!-- 선택 안 된 버튼 -->
+    <item android:state_enabled="true" android:color="@color/ui_primary"/>
+</selector>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 화면 상단 제목 -->
+    <TextView
+        android:id="@+id/tvMapTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="제휴 동물병원 위치"
+        android:textSize="24sp"
+        android:textColor="@color/coffee_dark_brown"
+        android:layout_marginBottom="8dp"
+        tools:ignore="HardcodedText" />
+
+    <!-- 안내 문구 -->
+    <TextView
+        android:id="@+id/tvMapGuide"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="지도를 확대/이동 후 마커를 눌러 병원 정보를 확인하세요."
+        android:textSize="14sp"
+        style="@style/Text.light"
+        android:layout_marginBottom="8dp"
+        tools:ignore="HardcodedText" />
+
+    <!-- ✅ 실제 Google Map 이 들어갈 부분 (SupportMapFragment) -->
+    <fragment
+        android:id="@+id/storeMap"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>

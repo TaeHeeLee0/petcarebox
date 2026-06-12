@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_comment_item"
+    android:padding="12dp"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <RatingBar
+        android:id="@+id/ratingBarItem"
+        style="@style/Widget.AppCompat.RatingBar.Small"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:numStars="5"
+        android:stepSize="0.1"
+        android:isIndicator="true" />
+
+    <TextView
+        android:id="@+id/textNoticeContent"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="10dp"
+        android:text="user01 : 우리 아이가 너무 좋아해요."
+        android:textSize="14sp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        style="@style/Text.Regular"
+        android:textColor="@color/ui_text_primary" />
+
+    <ImageView
+        android:id="@+id/iv_modify_comment"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:layout_marginEnd="6dp"
+        android:background="@drawable/bg_icon_circle"
+        android:padding="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        app:srcCompat="@android:drawable/ic_menu_edit"
+        app:tint="@color/ui_primary" />
+
+    <ImageView
+        android:id="@+id/iv_delete_comment"
+        android:layout_width="28dp"
+        android:layout_height="28dp"
+        android:background="@drawable/bg_icon_circle"
+        android:padding="6dp"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"
+        app:tint="@color/ui_text_secondary" />
+
+</LinearLayout>

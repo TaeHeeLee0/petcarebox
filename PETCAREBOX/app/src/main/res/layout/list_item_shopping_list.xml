@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_shopping_item"
+    android:padding="12dp"
+    android:layout_marginBottom="10dp"
+    android:orientation="horizontal">
+
+    <!-- 상품 이미지 -->
+    <androidx.cardview.widget.CardView
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="0dp"
+        android:backgroundTint="@color/ui_surface_alt">
+
+        <ImageView
+            android:id="@+id/menuImage"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="10dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/cat" />
+    </androidx.cardview.widget.CardView>
+
+    <!-- 가운데: 이름/단가 -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/textShoppingMenuName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="소형견 사료(닭고기)"
+            android:textSize="16sp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            style="@style/Text.Title"
+            android:textColor="@color/ui_text_primary" />
+
+        <TextView
+            android:id="@+id/textShoppingMenuMoney"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="32,000원"
+            android:textSize="14sp"
+            style="@style/Text.light"
+            android:textColor="@color/ui_text_secondary" />
+    </LinearLayout>
+
+    <!-- 오른쪽: 삭제/수량/총액 -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="end">
+
+        <ImageView
+            android:id="@+id/imageShoppingRemove"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:background="@drawable/bg_icon_circle"
+            android:padding="6dp"
+            android:layout_gravity="end"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackgroundBorderless"
+            app:srcCompat="@android:drawable/ic_menu_close_clear_cancel"
+            app:tint="@color/ui_text_secondary" />
+
+        <TextView
+            android:id="@+id/textShoppingMenuCount"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="2개"
+            android:textSize="14sp"
+            style="@style/Text.Regular"
+            android:textColor="@color/ui_text_secondary"
+            android:layout_gravity="end" />
+
+        <TextView
+            android:id="@+id/textShoppingMenuMoneyAll"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="64,000원"
+            android:textSize="16sp"
+            style="@style/Text.Title"
+            android:textColor="@color/ui_primary"
+            android:layout_gravity="end" />
+    </LinearLayout>
+
+</LinearLayout>

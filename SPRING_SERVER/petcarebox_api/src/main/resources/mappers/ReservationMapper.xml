@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.petcarebox.mapper.ReservationMapper">
+
+    <insert id="insertReservation"
+            parameterType="com.ssafy.petcarebox.domain.Reservation"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO t_reservation (user_id, store_id, service, reserved_at, status, memo, created_at)
+        VALUES (#{userId}, #{storeId}, #{service}, #{reservedAt}, #{status}, #{memo}, #{createdAt})
+    </insert>
+
+    <insert id="insertReservationItem"
+            parameterType="com.ssafy.petcarebox.domain.ReservationItem"
+            useGeneratedKeys="true" keyProperty="id" keyColumn="id">
+        INSERT INTO t_reservation_item (reservation_id, product_id, quantity, created_at)
+        VALUES (#{reservationId}, #{productId}, #{quantity}, #{createdAt})
+    </insert>
+
+    <!-- 최신 BOOKED 1건 -->
+    <select id="findBookedReservation" resultType="com.ssafy.petcarebox.domain.Reservation">
+        SELECT id,
+               user_id     AS userId,
+               store_id    AS storeId,
+               service,
+               reserved_at AS reservedAt,
+               status,
+               memo,
+               created_at  AS createdAt
+        FROM t_reservation
+        WHERE user_id = #{userId}
+          AND store_id = #{storeId}
+          AND status = 'BOOKED'
+        ORDER BY id DESC
+        LIMIT 1
+    </select>
+
+    <!-- 예약 아이템 목록 -->
+    <select id="findReservationItems" resultType="com.ssafy.petcarebox.domain.ReservationItem">
+        SELECT 
+            ri.id,
+            ri.reservation_id AS reservationId,
+            ri.product_id AS productId,
+            ri.quantity,
+            ri.created_at AS createdAt,
+            p.name AS productName,
+            p.price AS unitPrice,
+            p.img AS img
+        FROM t_reservation_item ri
+        JOIN t_product p ON ri.product_id = p.id
+        WHERE ri.reservation_id = #{reservationId}
+    </select>
+
+    <update id="updateReservationStatus">
+        UPDATE t_reservation
+        SET status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteReservation">
+        DELETE FROM t_reservation
+        WHERE id = #{id}
+    </delete>
+
+    <!-- 사용자 예약 목록 -->
+    <select id="findReservationsByUserId" resultType="com.ssafy.petcarebox.domain.Reservation">
+        SELECT id,
+               user_id     AS userId,
+               store_id    AS storeId,
+               service,
+               reserved_at AS reservedAt,
+               status,
+               memo,
+               created_at  AS createdAt
+        FROM t_reservation
+        WHERE user_id = #{userId}
+        ORDER BY reserved_at DESC, id DESC
+    </select>
+    
+
+</mapper>

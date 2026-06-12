@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <!-- 병원명 -->
+    <TextView
+        android:id="@+id/tvStoreName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="병원명"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <!-- 날짜 라벨 -->
+    <TextView
+        android:id="@+id/tvDateLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="날짜"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- 날짜 값 -->
+    <TextView
+        android:id="@+id/tvReservedAt"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2025-12-26 07:30"
+        android:textSize="16sp"
+        android:layout_marginTop="6dp" />
+
+    <!-- 증상/특이사항 라벨 -->
+    <TextView
+        android:id="@+id/tvMemoLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="증상/특이사항"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <!-- 증상/특이사항 값 -->
+    <TextView
+        android:id="@+id/tvMemo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="-"
+        android:textSize="16sp"
+        android:layout_marginTop="6dp" />
+
+    <!-- 예약 취소 -->
+    <Button
+        android:id="@+id/btnCancel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="예약 취소"
+        android:layout_marginTop="18dp" />
+
+</LinearLayout>

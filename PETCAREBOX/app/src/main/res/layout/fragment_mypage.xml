@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/ui_bg"
+    android:padding="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_order_item"
+        android:padding="14dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="14dp">
+
+        <ImageView
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/user"
+            android:scaleType="centerInside"
+            android:background="@color/ui_surface_alt"
+            android:padding="10dp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textUserName"
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="펫케어 보호자님"
+                android:textSize="18sp"
+                android:textColor="@color/ui_text_primary" />
+
+            <TextView
+                style="@style/Text.light"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="반려동물과 함께하는 펫케어 박스입니다."
+                android:textSize="13sp"
+                android:textColor="@color/ui_text_secondary" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/logout"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_icon_circle"
+            android:padding="10dp"
+            android:src="@drawable/logout"
+            android:scaleType="centerInside" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_order_item"
+        android:padding="14dp"
+        android:orientation="vertical"
+        android:layout_marginBottom="16dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/textUserLevel"
+                style="@style/Text.Title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="브론즈 등급"
+                android:textSize="16sp"
+                android:textColor="@color/ui_text_primary" />
+
+            <TextView
+                android:id="@+id/textRemainingStamps"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="(다음까지 5개)"
+                android:textSize="12sp"
+                android:textColor="@color/ui_text_secondary" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="보유 스탬프"
+                android:textSize="12sp"
+                android:textColor="@color/ui_text_secondary"/>
+        </LinearLayout>
+
+        <ProgressBar
+            android:id="@+id/proBarUserLevel"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="10dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progress="30" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        android:layout_marginBottom="10dp">
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnMyPets"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            android:text="내 반려동물"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/ui_on_primary"
+            android:background="@drawable/bg_order_item"
+            android:backgroundTint="@color/ui_primary"
+            android:stateListAnimator="@null"
+            android:elevation="2dp"/>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/btnHospitalBooking"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="병원 예약"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/ui_on_primary"
+            android:background="@drawable/bg_order_item"
+            android:backgroundTint="@color/ui_primary"
+            android:stateListAnimator="@null"
+            android:elevation="2dp"/>
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/btnAiCarePlan"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginBottom="15dp"
+        android:text="✨ AI 맞춤 케어 플랜 생성하기"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="@color/ui_on_primary"
+        android:background="@drawable/bg_order_item"
+        android:backgroundTint="@color/ui_primary"
+        android:elevation="4dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="10dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="펫용품 주문 내역"
+            android:textSize="18sp"
+            style="@style/Text.Title"
+            android:textColor="@color/ui_text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="(최근 6개월)"
+            android:textSize="13sp"
+            style="@style/Text.Regular"
+            android:textColor="@color/ui_text_secondary" />
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewOrder"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
+</LinearLayout>

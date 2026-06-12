@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ssafy.petcarebox.mapper.StoreMapper">
+
+    <select id="findAll" resultType="com.ssafy.petcarebox.domain.Store">
+        SELECT
+            id, name, type, phone, address, lat, lng, open_time AS openTime, close_time AS closeTime, created_at AS createdAt
+        FROM t_store
+        ORDER BY id
+    </select>
+
+    <!-- 병원예약 추가 -->
+    <select id="findByType" parameterType="string" resultType="com.ssafy.petcarebox.domain.Store">
+        SELECT
+            id, name, type, phone, address, lat, lng, open_time AS openTime, close_time AS closeTime, created_at AS createdAt
+        FROM t_store
+        WHERE type = #{type}
+        ORDER BY id
+    </select>
+    
+    <select id="findById" resultType="com.ssafy.petcarebox.domain.Store">
+	    SELECT * FROM t_store WHERE id = #{id}
+	</select>
+
+</mapper>

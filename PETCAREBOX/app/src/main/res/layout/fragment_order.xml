@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="@color/ui_bg">
+
+    <!-- 상단: 거리 + 지도 아이콘 -->
+    <LinearLayout
+        android:id="@+id/linear"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingTop="4dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/tvDistance"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            style="@style/Text.light"
+            android:textSize="14sp"
+            android:text="제휴 병원까지의 거리를 계산 중입니다."
+            android:textColor="@color/ui_text_secondary"
+            android:layout_marginEnd="8dp" />
+
+        <ImageView
+            android:id="@+id/btnMap"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:padding="6dp"
+            android:src="@drawable/map"
+            android:contentDescription="@string/app_name"
+            android:background="?attr/selectableItemBackgroundBorderless" />
+    </LinearLayout>
+
+    <!-- 메뉴 타이틀 -->
+    <TextView
+        android:id="@+id/menu"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="펫용품 목록"
+        style="@style/Text.Title"
+        android:textSize="24sp"
+        android:textColor="@color/ui_text_primary"
+        android:layout_below="@id/linear"
+        android:layout_marginBottom="12dp" />
+
+    <!-- 카테고리 선택 -->
+    <RadioGroup
+        android:id="@+id/rgCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/menu"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <RadioButton
+            android:id="@+id/rbAll"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:checked="true"
+            android:text="전체"
+            android:textSize="13sp"
+            android:textColor="@color/ui_text_primary"
+            android:button="@null"
+            android:background="@drawable/bg_filter_chip"
+            android:paddingHorizontal="14dp"
+            android:gravity="center" />
+
+        <RadioButton
+            android:id="@+id/rbDog"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp"
+            android:text="강아지"
+            android:textSize="13sp"
+            android:textColor="@color/ui_text_primary"
+            android:button="@null"
+            android:background="@drawable/bg_filter_chip"
+            android:paddingHorizontal="14dp"
+            android:gravity="center" />
+
+        <RadioButton
+            android:id="@+id/rbCat"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp"
+            android:text="고양이"
+            android:textSize="13sp"
+            android:textColor="@color/ui_text_primary"
+            android:button="@null"
+            android:background="@drawable/bg_filter_chip"
+            android:paddingHorizontal="14dp"
+            android:gravity="center" />
+
+        <RadioButton
+            android:id="@+id/rbFood"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp"
+            android:text="사료"
+            android:textSize="13sp"
+            android:textColor="@color/ui_text_primary"
+            android:button="@null"
+            android:background="@drawable/bg_filter_chip"
+            android:paddingHorizontal="14dp"
+            android:gravity="center" />
+
+        <RadioButton
+            android:id="@+id/rbSnack"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginStart="10dp"
+            android:text="간식"
+            android:textSize="13sp"
+            android:textColor="@color/ui_text_primary"
+            android:button="@null"
+            android:background="@drawable/bg_filter_chip"
+            android:paddingHorizontal="14dp"
+            android:gravity="center" />
+    </RadioGroup>
+
+
+    <!-- 장바구니 플로팅 버튼 -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/floatingBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:src="@drawable/shopping_cart"
+        app:backgroundTint="@color/ui_primary"
+        app:tint="@color/ui_on_primary"
+        app:elevation="8dp" />
+
+
+    <!-- 상품 목록 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewMenu"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/rgCategory"
+        android:clipToPadding="false"
+        tools:listitem="@layout/list_item_menu" />
+
+
+
+
+</RelativeLayout>

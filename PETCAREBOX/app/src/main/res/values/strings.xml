@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">PetCareBox</string>
+    <string name="name">펫케어 보호자</string>
+    <string name="google_maps_key">AIzaSyBwGEkIOM31x1H4PvfJ8RGwE8T0nvh5usk</string>
+
+    <string-array name="dog_breeds">
+        <item>품종을 선택하세요</item>
+        <item>말티즈</item>
+        <item>푸들</item>
+        <item>포메라니안</item>
+        <item>치와와</item>
+        <item>시츄</item>
+        <item>진돗개</item>
+        <item>골든 리트리버</item>
+        <item>비숑 프리제</item>
+        <item>웰시코기</item>
+        <item>믹스견</item>
+        <item>기타</item>
+    </string-array>
+
+    <string-array name="cat_breeds">
+        <item>품종을 선택하세요</item>
+        <item>코리안 숏헤어</item>
+        <item>러시안 블루</item>
+        <item>페르시안</item>
+        <item>샴</item>
+        <item>터키쉬 앙고라</item>
+        <item>스코티쉬 폴드</item>
+        <item>먼치킨</item>
+        <item>노르웨이 숲</item>
+        <item>뱅갈</item>
+        <item>믹스묘</item>
+        <item>기타</item>
+    </string-array>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+</resources>

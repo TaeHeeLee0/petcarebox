@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_margin="16dp">
+
+        <!-- 펫케어 박스 / 제휴 펫샵 이미지 -->
+        <ImageView
+            android:id="@+id/ivStoreImage"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:src="@drawable/applogo"
+            android:scaleType="centerInside"
+            android:layout_marginBottom="24dp" />
+
+        <!-- 제휴 펫샵 이름 -->
+        <TextView
+            android:id="@+id/tvStoreName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="20dp"
+            android:layout_marginBottom="8dp"
+            android:text="펫케어 파트너샵 - 대구 중앙로점"
+            android:textSize="22sp"
+            style="@style/Text.Title" />
+
+        <!-- 주소 -->
+        <TextView
+            android:id="@+id/tvStoreAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="40dp"
+            android:layout_marginBottom="4dp"
+            android:text="주소  대구광역시 ○○구 ○○로 123"
+            android:textSize="18sp"
+            style="@style/Text.light" />
+
+        <!-- 전화번호 -->
+        <TextView
+            android:id="@+id/tvStorePhone"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="40dp"
+            android:layout_marginBottom="12dp"
+            android:text="전화  053-000-0000"
+            android:textSize="18sp"
+            style="@style/Text.light" />
+
+        <!-- 영업 시간 안내 -->
+        <TextView
+            android:id="@+id/tvStoreWeekdayTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:layout_marginBottom="4dp"
+            android:text="주중  10:00 ~ 21:00"
+            android:textSize="18sp"
+            style="@style/Text.light" />
+
+        <TextView
+            android:id="@+id/tvStoreWeekendTime"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="50dp"
+            android:text="주말  11:00 ~ 20:00"
+            android:textSize="18sp"
+            style="@style/Text.light" />
+
+</LinearLayout>
